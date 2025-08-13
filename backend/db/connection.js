@@ -1,4 +1,4 @@
-import mongoose, { connect, mongo } from "mongoose";
+import mongoose from "mongoose";
 
 const connectDB = async () => {
     try{
