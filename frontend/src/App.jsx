@@ -4,6 +4,7 @@ import Root from './components/Root.jsx'
 import Login from './pages/Login.jsx'
 import ProtectedRoutes from './utils/ProtectedRoutes.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import Categories from './components/Categories.jsx'
 
 function App() {
   return (
@@ -20,7 +21,7 @@ function App() {
           }
         >
           <Route index element={<h1>Admin Dashboard</h1>} />
-          <Route path="food-categories" element={<h1>Food Categories</h1>} />
+          <Route path="food-categories" element={<Categories />} />
           <Route path="menu-items" element={<h1>Menu Items</h1>} />
           <Route path="ingredient-suppliers" element={<h1>Ingredient Suppliers</h1>} />
           <Route path="customer-orders" element={<h1>Customer Orders</h1>} />
