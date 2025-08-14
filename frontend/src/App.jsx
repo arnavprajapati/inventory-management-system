@@ -3,19 +3,36 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router'
 import Root from './components/Root.jsx'
 import Login from './pages/Login.jsx'
 import ProtectedRoutes from './utils/ProtectedRoutes.jsx'
+import Dashboard from './pages/Dashboard.jsx'
 
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<Root />} />
-        <Route path="/admin/dashboard" element={<ProtectedRoutes requireRole={['admin']}>
-          <h1>Admin Dashboard</h1>
-        </ProtectedRoutes>} />
-        <Route path="/employee/dashboard" element={<h1>Employee Dashboard</h1>} />
         <Route path="/login" element={<Login />} />
+
+        <Route path="/admin-dashboard"
+          element={
+            <ProtectedRoutes requireRole={['admin']}>
+              <Dashboard />
+            </ProtectedRoutes>
+          }
+        >
+          <Route index element={<h1>Admin Dashboard</h1>} />
+          <Route path="food-categories" element={<h1>Food Categories</h1>} />
+          <Route path="menu-items" element={<h1>Menu Items</h1>} />
+          <Route path="ingredient-suppliers" element={<h1>Ingredient Suppliers</h1>} />
+          <Route path="customer-orders" element={<h1>Customer Orders</h1>} />
+          <Route path="staff" element={<h1>Staff</h1>} />
+          <Route path="profile" element={<h1>Profile</h1>} />
+          <Route path="logout" element={<h1>Logout</h1>} />
+        </Route>
+
+        <Route path="/staff/dashboard" element={<h1>Staff Dashboard</h1>} />
       </Routes>
-    </Router>  
-)}
+    </Router>
+  )
+}
 
 export default App
