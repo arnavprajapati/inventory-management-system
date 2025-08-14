@@ -1,1 +1,8 @@
 @import "tailwindcss";
+@font-face {
+    font-family: gilroy;
+    src: url('./assets/fonts/Gilroy-Regular.ttf'),
+}
+body{
+    font-family: gilroy;
+}
