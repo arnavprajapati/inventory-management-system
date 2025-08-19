@@ -2,8 +2,7 @@ import Supplier from '../models/Supplier.js';
 
 const addSupplier = async (req, res) => {
     try {
-        const { formData } = req.body;
-        const { name, email, phone, address } = formData;
+        const { name, email, phone, address } = req.body;
         const existingSupplier = await Supplier.findOne({ name });
         if (existingSupplier) {
             return res.status(400).json({

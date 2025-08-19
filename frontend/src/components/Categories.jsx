@@ -113,7 +113,7 @@ const Categories = () => {
 
             <div className="flex gap-8">
 
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4 bg-white font-semibold p-6 rounded-lg shadow-md w-1/3 border border-gray-200">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4 bg-white font-semibold p-6 rounded-lg shadow-md w-1/3 max-h-[22rem] border border-gray-200">
                     <input
                         type="text"
                         placeholder="Category Name"
@@ -130,11 +130,11 @@ const Categories = () => {
                     />
                     {
                         editCategory ? (
-                            <button type="submit" className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+                            <button type="submit" className="bg-blue-500 font-semibold hover:bg-blue-600 text-white px-4 py-2 rounded-lg cursor-pointer">
                                 Update Category
                             </button>
                         ) : (
-                            <button type="submit" className="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">
+                            <button type="submit" className="bg-green-500 font-semibold hover:bg-green-600 text-white px-4 py-2 rounded-lg cursor-pointer">
                                 Add Category
                             </button>
                         )
@@ -148,7 +148,7 @@ const Categories = () => {
                                     setCategoryName('');
                                     setCategoryDescription('');
                                 }}
-                                className="bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded-lg"
+                                className="bg-gray-300 hover:bg-gray-400 font-semibold text-gray-800 px-4 py-2 rounded-lg cursor-pointer"
                             >
                                 Cancel
                             </button>
@@ -156,7 +156,7 @@ const Categories = () => {
                     }
                 </form>
 
-                <div className="flex-1 bg-white font-semibold p-6 rounded-lg shadow-md border border-gray-200 overflow-x-auto relative">
+                <div className="flex-1 bg-white font-semibold p-6 rounded-lg shadow-md border border-gray-200 overflow-x-auto relative max-h-[38rem]">
                     {isLoading ? (
                         <p className='absolute top-0 left-0  w-full h-full flex items-center justify-center text-gray-500 text-lg font-semibold'>Loading categories...</p>
                     ) : (
@@ -183,10 +183,10 @@ const Categories = () => {
                                                     <td className="px-4 py-2">{category.categoryName}</td>
                                                     <td className="px-4 py-2">{category.categoryDescription}</td>
                                                     <td className="px-4 py-2 flex gap-2">
-                                                        <button onClick={() => handleEdit(category)} className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg">
+                                                        <button onClick={() => handleEdit(category)} className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg cursor-pointer">
                                                             Edit
                                                         </button>
-                                                        <button onClick={() => handleDelete(category._id)} className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg">
+                                                        <button onClick={() => handleDelete(category._id)} className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg cursor-pointer">
                                                             Delete
                                                         </button>
                                                     </td>

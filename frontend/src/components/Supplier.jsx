@@ -148,11 +148,11 @@ const Supplier = () => {
                 <input
                     type="text"
                     placeholder="Search"
-                    className="p-2 text-xl font-semibold border border-gray-400 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="p-2 w-[80%] font-semibold border border-gray-400 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     onChange={(e) => handleSearch(e.target.value)}
                 />
                 <button
-                    className="bg-blue-600 text-white p-2 rounded-md cursor-pointer hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="bg-blue-600 text-white w-[15%] p-2 rounded-md cursor-pointer hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 px-7"
                     onClick={() => {
                         setAddEditModal(true);
                         setEditSupplier(null);
@@ -290,14 +290,14 @@ const Supplier = () => {
                             />
                             <button
                                 type="submit"
-                                className="w-full bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700 cursor-pointer"
+                                className="w-full font-semibold bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700 cursor-pointer px-5"
                             >
                                 {editSupplier ? "Update Supplier" : "Add Supplier"}
                             </button>
                             {editSupplier && (
                                 <button
                                     type="button"
-                                    className="w-full bg-gray-400 text-white p-2 rounded-md hover:bg-gray-500 mt-2 cursor-pointer"
+                                    className="w-full font-semibold bg-gray-400 text-white p-2 rounded-md hover:bg-gray-500 mt-2 cursor-pointer"
                                     onClick={() => {
                                         setEditSupplier(null);
                                         setAddEditModal(false);
