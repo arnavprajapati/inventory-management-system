@@ -42,7 +42,7 @@ const Login = () => {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-white px-4">
+        <div className="min-h-screen flex items-center justify-center bg-white px-4 font-semibold">
             <div className="w-full max-w-sm">
 
                 <h2 className="text-2xl font-semibold text-gray-800">
@@ -84,7 +84,7 @@ const Login = () => {
 
                     <button
                         type="submit"
-                        className="w-full bg-black text-white py-3 rounded-lg font-medium hover:bg-gray-900 transition"
+                        className="w-full bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-900 transition"
                     >
                         {loading ? 'Logging in...' : 'Login'}
                     </button>
@@ -92,7 +92,7 @@ const Login = () => {
 
                 <p className="text-center text-sm text-gray-500 mt-6">
                     Don’t have an account?{' '}
-                    <a href="/signup" className="font-medium hover:underline">
+                    <a href="/signup" className="font-semibold hover:underline">
                         Sign Up
                     </a>
                 </p>
