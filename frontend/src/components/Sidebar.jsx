@@ -39,7 +39,7 @@ const Sidebar = () => {
                         end={item.path === '/admin-dashboard' ? true : false}
                     >
                         <span className="mr-4 text-xl">{item.icon}</span>
-                        <span className="text-lg font-medium">{item.name}</span>
+                        <span className="text-lg font-semibold">{item.name}</span>
                     </NavLink>
                 ))}
             </nav>
@@ -52,8 +52,8 @@ const Sidebar = () => {
                         className="w-10 h-10 rounded-full mr-3"
                     />
                     <div>
-                        <p className="text-sm font-medium text-gray-900">John Doe</p>
-                        <p className="text-xs text-gray-500">johndoe@gmail.com</p>
+                        <p className="text-sm font-semibold text-gray-900">John Doe</p>
+                        <p className="text-xs font-semibold text-gray-500">johndoe@gmail.com</p>
                     </div>
                 </div>
             </div>

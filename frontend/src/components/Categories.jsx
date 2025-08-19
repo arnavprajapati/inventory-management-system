@@ -113,7 +113,7 @@ const Categories = () => {
 
             <div className="flex gap-8">
 
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4 bg-white p-6 rounded-lg shadow-md w-1/3 border border-gray-200">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4 bg-white font-semibold p-6 rounded-lg shadow-md w-1/3 border border-gray-200">
                     <input
                         type="text"
                         placeholder="Category Name"
@@ -156,9 +156,9 @@ const Categories = () => {
                     }
                 </form>
 
-                <div className="flex-1 bg-white p-6 rounded-lg shadow-md border border-gray-200 overflow-x-auto">
+                <div className="flex-1 bg-white font-semibold p-6 rounded-lg shadow-md border border-gray-200 overflow-x-auto relative">
                     {isLoading ? (
-                        <p>Loading categories...</p>
+                        <p className='absolute top-0 left-0  w-full h-full flex items-center justify-center text-gray-500 text-lg font-semibold'>Loading categories...</p>
                     ) : (
                         <table className="w-full text-left">
                             <thead className="bg-gray-100">
@@ -169,22 +169,31 @@ const Categories = () => {
                                     <th className="px-4 py-2">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                {categories.map((category, index) => (
-                                    <tr key={category._id} className="border-b border-gray-200 hover:bg-gray-50">
-                                        <td className="px-4 py-2">{index + 1}</td>
-                                        <td className="px-4 py-2">{category.categoryName}</td>
-                                        <td className="px-4 py-2">{category.categoryDescription}</td>
-                                        <td className="px-4 py-2 flex gap-2">
-                                            <button onClick={() => handleEdit(category)} className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg">
-                                                Edit
-                                            </button>
-                                            <button onClick={() => handleDelete(category._id)} className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg">
-                                                Delete
-                                            </button>
-                                        </td>
-                                    </tr>
-                                ))}
+                            <tbody className=''>
+                                {
+                                    categories.length === 0 ?
+                                        (
+                                            <div className="absolute top-0 left-0  w-full h-full flex items-center justify-center text-gray-500 text-lg font-semibold">
+                                                No categories available
+                                            </div>
+                                        ) : (
+                                            categories.map((category, index) => (
+                                                <tr key={category._id} className="border-b border-gray-200 hover:bg-gray-50">
+                                                    <td className="px-4 py-2">{index + 1}</td>
+                                                    <td className="px-4 py-2">{category.categoryName}</td>
+                                                    <td className="px-4 py-2">{category.categoryDescription}</td>
+                                                    <td className="px-4 py-2 flex gap-2">
+                                                        <button onClick={() => handleEdit(category)} className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg">
+                                                            Edit
+                                                        </button>
+                                                        <button onClick={() => handleDelete(category._id)} className="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg">
+                                                            Delete
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            ))
+                                        )
+                                }
                             </tbody>
                         </table>
                     )}
