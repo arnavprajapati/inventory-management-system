@@ -6,7 +6,7 @@ const addCategory = async (req, res) => {
 
         const existingCategory = await Category.findOne({ categoryName });
         if (existingCategory) {
-            return res.status(400).json({
+            return res.status(200).json({
                 success: false,
                 message: 'Category already exists'
             });

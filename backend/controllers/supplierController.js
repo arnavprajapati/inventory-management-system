@@ -5,7 +5,7 @@ const addSupplier = async (req, res) => {
         const { name, email, phone, address } = req.body;
         const existingSupplier = await Supplier.findOne({ name });
         if (existingSupplier) {
-            return res.status(400).json({
+            return res.status(200).json({
                 success: false,
                 message: 'Supplier already exists'
             });
