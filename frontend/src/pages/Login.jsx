@@ -28,8 +28,8 @@ const Login = () => {
                 await login(response.data.user, response.data.token);
                 if (response.data.user.role === 'admin') {
                     navigate('/admin-dashboard');
-                } else if (response.data.user.role === 'employee') {
-                    navigate('/employee-dashboard');
+                } else if (response.data.user.role === 'customer') {
+                    navigate('/customer-dashboard');
                 }
             } else {
                 setError(response.data.message || 'Login failed');

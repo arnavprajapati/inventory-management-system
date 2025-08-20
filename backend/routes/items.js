@@ -1,6 +1,6 @@
 import express from 'express';
 import authMiddleware from '../middleware/authMiddleware.js';
-import { getItems, addItems, deleteItems, updateItems } from '../controllers/itemesController.js';
+import { getItems, addItems, deleteItems, updateItems } from '../controllers/itemsController.js';
 
 const router = express.Router();
 router.get('/',authMiddleware, getItems);

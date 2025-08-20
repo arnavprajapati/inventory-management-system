@@ -8,6 +8,8 @@ import Categories from './components/Categories.jsx'
 import Supplier from './components/Supplier.jsx'
 import Logout from './components/Logout.jsx'
 import MenuItems from './components/Items.jsx'
+import Signup from './pages/SignUp.jsx'
+import Users from './components/Users.jsx'
 
 function App() {
   return (
@@ -15,6 +17,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Root />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
 
         <Route path="/admin-dashboard"
           element={
@@ -28,12 +31,12 @@ function App() {
           <Route path="menu-items" element={<MenuItems />} />
           <Route path="ingredient-suppliers" element={<Supplier />} />
           <Route path="customer-orders" element={<h1>Customer Orders</h1>} />
-          <Route path="staff" element={<h1>Staff</h1>} />
+          <Route path="users" element={<Users />} />
           <Route path="profile" element={<h1>Profile</h1>} />
           <Route path="logout" element={<Logout />} />
         </Route>
 
-        <Route path="/staff/dashboard" element={<h1>Staff Dashboard</h1>} />
+        <Route path="/customer-dashboard" element={"customer dashboard"} />
       </Routes>
     </Router>
   )

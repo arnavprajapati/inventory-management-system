@@ -17,7 +17,7 @@ const Sidebar = () => {
         { name: 'Menu Items', path: '/admin-dashboard/menu-items', icon: <RiBowlLine /> },
         { name: 'Ingredient Suppliers', path: '/admin-dashboard/ingredient-suppliers', icon: <RiTruckLine /> },
         { name: 'Customer Orders', path: '/admin-dashboard/customer-orders', icon: <RiShoppingCartLine /> },
-        { name: 'Staff', path: '/admin-dashboard/staff', icon: <RiTeamLine /> },
+        { name: 'Users', path: '/admin-dashboard/users', icon: <RiTeamLine /> },
         { name: 'Profile', path: '/admin-dashboard/profile', icon: <RiUserSettingsLine /> },
         { name: 'Logout', path: '/admin-dashboard/logout', icon: <RiLogoutBoxLine /> },
     ];

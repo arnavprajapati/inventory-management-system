@@ -317,6 +317,7 @@ const MenuItems = () => {
                                     type="number"
                                     name="stock"
                                     value={formData.stock}
+                                    min={0}
                                     onChange={handleChange}
                                     placeholder="Enter Stock"
                                     className="w-full p-2 font-semibold mb-4 border border-gray-400 rounded-md"
