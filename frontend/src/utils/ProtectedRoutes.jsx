@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
 import { useAuth } from '../context/authContext.jsx';
 import { useNavigate } from 'react-router';
-import Unauthorized from '../pages/Unauthorized.jsx';
 
 const ProtectedRoutes = ({ children, requireRole }) => {
-    const { user, logout } = useAuth(); // logout bhi use karenge
+    const { user, logout } = useAuth(); 
     const navigate = useNavigate();
 
     useEffect(() => {

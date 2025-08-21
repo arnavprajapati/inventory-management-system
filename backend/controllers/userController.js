@@ -44,7 +44,7 @@ const addUser = async (req, res) => {
             email,
             password: hashedPassword,
             address,
-            role: 'customer'  // default role
+            role: 'customer'  
         });
 
         await newUser.save();

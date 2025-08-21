@@ -4,7 +4,7 @@ import { getUsers, addUser, editRoleUser, deleteUser } from '../controllers/user
 
 const router = express.Router();
 router.get('/', authMiddleware, getUsers);
-router.post('/register', authMiddleware, addUser);
+router.post('/register', addUser);
 router.put('/:id', authMiddleware, editRoleUser);
 router.delete('/:id', authMiddleware, deleteUser);
 

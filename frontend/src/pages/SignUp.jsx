@@ -14,7 +14,7 @@ const Signup = () => {
     const [error, setError] = useState(null);
 
     const navigate = useNavigate();
-    const { signup } = useAuth(); // 🟢 ab signup function use karenge
+    const { signup } = useAuth(); 
 
     const handleChange = (e) => {
         setFormData({
