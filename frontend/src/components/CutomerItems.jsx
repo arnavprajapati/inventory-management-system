@@ -5,8 +5,8 @@ const CustomerItems = () => {
 
     const [openModal, setOpenModal] = useState(false);
     const [categories, setCategories] = useState([]);
-
     const [isLoading, setIsLoading] = useState(true);
+    const [searchTerm, setSearchTerm] = useState("");
 
     const [formData, setFormData] = useState({
         name: "",
@@ -14,10 +14,12 @@ const CustomerItems = () => {
         price: "",
         stock: "",
         categoryId: "",
+        categoryName: "",
+        quantity: 1,
     })
 
     const [foodItems, setFoodItems] = useState([]);
-    const [editItem, setEditItem] = useState(null);
+    const [selectedItem, setSelectedItem] = useState(null);
 
     const fetchItems = async () => {
         try {
@@ -49,101 +51,132 @@ const CustomerItems = () => {
         }));
     }
 
-    const handleSubmit = async () => {
-        console.log("Form Data:", formData);
-        if (editItem) {
-            try {
-                const response = await axios.put(
-                    `http://localhost:3000/api/items/${editItem._id}`,
-                    formData,
-                    {
-                        headers: {
-                            Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
-                        },
-                    }
-                );
-                if (response.data.success) {
-                    alert("Food Items updated successfully!");
-                    setEditItem(null);
-                    setFormData({
-                        name: "",
-                        description: "",
-                        price: "",
-                        stock: "",
-                        categoryId: "",
-                    });
-                    setOpenModal(false);
-                    fetchItems();
-                } else {
-                    alert(response.data.message);
-                }
-            } catch (error) {
-                alert(error.response?.data?.message || "Failed to update food Items");
-            }
-        } else {
-            try {
-                const config = {
-                    method: "post",
-                    url: "http://localhost:3000/api/items/add",
+    const handleQuantityChange = (e) => {
+        const quantity = parseInt(e.target.value) || 0;
+        setFormData((prevData) => ({
+            ...prevData,
+            quantity: quantity,
+        }));
+    }
+
+    const handleSearch = (value) => {
+        setSearchTerm(value);
+    }
+
+    const filteredFoodItems = foodItems.filter(item => 
+        item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        item.categoryId.categoryName.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    const getTotalPrice = () => {
+        return (parseFloat(formData.price) * parseInt(formData.quantity || 0)).toFixed(2);
+    }
+
+    const handleAddToCart = async () => {
+        if (!formData.quantity || formData.quantity <= 0) {
+            alert("Please enter a valid quantity");
+            return;
+        }
+
+        if (formData.quantity > selectedItem.stock) {
+            alert(`Sorry, only ${selectedItem.stock} items available in stock`);
+            return;
+        }
+
+        try {
+            const response = await axios.put(
+                `http://localhost:3000/api/items/${selectedItem._id}`,
+                {
+                    name: selectedItem.name,
+                    description: selectedItem.description,
+                    price: selectedItem.price,
+                    stock: selectedItem.stock - parseInt(formData.quantity),
+                    categoryId: selectedItem.categoryId._id,
+                },
+                {
                     headers: {
-                        "Content-Type": "application/json",
                         Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
                     },
-                    data: formData,
                 }
-                const response = await axios(config);
-                console.log("Response:", response.data.message);
-                if (response.data.success) {
-                    alert("Item added successfully!");
-                    setOpenModal(false);
-                    setFormData({
-                        name: "",
-                        description: "",
-                        price: "",
-                        stock: "",
-                        categoryId: "",
-                    });
-                    fetchItems();
-                } else {
-                    alert(response.data.message);
-                }
-            } catch (error) {
-                console.error("Error adding item:", error);
-                alert(error.response?.data?.message || "Failed to add item");
+            );
+
+            if (response.data.success) {
+                alert(`Added ${formData.quantity} ${formData.name}(s) to cart!\nTotal: ₹${getTotalPrice()}`);
+                setOpenModal(false);
+                setFormData({
+                    name: "",
+                    description: "",
+                    price: "",
+                    stock: "",
+                    categoryId: "",
+                    categoryName: "",
+                    quantity: 1,
+                });
+                setSelectedItem(null);
+                fetchItems();
+            } else {
+                alert(response.data.message);
             }
+        } catch (error) {
+            console.error("Error adding to cart:", error);
+            alert(error.response?.data?.message || "Failed to add to cart");
         }
     }
 
-    const handleOrder = () => {
+    const handleOrder = (items) => {
+        if (items.stock <= 0) {
+            alert("This item is out of stock!");
+            return;
+        }
+        
+        setSelectedItem(items);
         setOpenModal(true);
+        setFormData({
+            name: items.name,
+            description: items.description,
+            price: items.price,
+            stock: items.stock,
+            categoryId: items.categoryId._id, 
+            categoryName: items.categoryId.categoryName,
+            quantity: 1,
+        });
+        console.log("Selected Item:", items);
+    }
+
+    const resetForm = () => {
+        setFormData({
+            name: "",
+            description: "",
+            price: "",
+            stock: "",
+            categoryId: "",
+            categoryName: "",
+            quantity: 1,
+        });
+        setSelectedItem(null);
     }
 
     return (
         <div>
             <h1 className="font-bold text-3xl">🍽️ Menu Items</h1>
             <p className="font-semibold mt-4">
-                Manage your restaurant’s dishes – add, edit, or remove menu items across different categories.
+                Browse and order your favorite dishes – select items to add to your cart.
             </p>
 
             <div className="flex justify-between items-center w-full rounded-md mt-8 font-semibold">
                 <input
                     type="text"
-                    placeholder="Search"
-                    className="p-2 w-[80%] font-semibold border border-gray-400 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    placeholder="Search items, categories, or descriptions..."
+                    className="p-2 w-full font-semibold border border-gray-400 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
                     onChange={(e) => handleSearch(e.target.value)}
                 />
-                <button
-                    className="bg-blue-600 text-white w-[15%] p-2 rounded-md cursor-pointer hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 px-7"
-                    onClick={() => setOpenModal(true)}
-                >
-                    Add Items
-                </button>
             </div>
 
             <div className="flex-1 mt-8 min-h-[25rem] max-h-[32rem] bg-white font-semibold p-6 rounded-lg shadow-md border border-gray-200 overflow-y-auto relative">
                 {isLoading ? (
                     <p className="absolute top-0 left-0 w-full h-full flex items-center justify-center text-gray-500 text-lg font-semibold">
-                        Loading FoodItems...
+                        Loading Menu Items...
                     </p>
                 ) : (
                     <table className="w-full text-left">
@@ -153,36 +186,45 @@ const CustomerItems = () => {
                                 <th className="px-4 py-2">Name</th>
                                 <th className="px-4 py-2">Category</th>
                                 <th className="px-4 py-2">Description</th>
-                                <th className="px-4 py-2">Price</th>
+                                <th className="px-4 py-2">Price (₹)</th>
                                 <th className="px-4 py-2">Stock</th>
                                 <th className="px-4 py-2">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
-                            {foodItems.length === 0 ? (
+                            {filteredFoodItems.length === 0 ? (
                                 <tr>
-                                    <td colSpan="8" className="text-center text-gray-500 py-4">
-                                        No Food Items available
+                                    <td colSpan="7" className="text-center text-gray-500 py-4">
+                                        {searchTerm ? "No items found matching your search" : "No Menu Items available"}
                                     </td>
                                 </tr>
                             ) : (
-                                foodItems.map((items, index) => (
+                                filteredFoodItems.map((items, index) => (
                                     <tr
                                         key={items._id}
-                                        className="border-b border-gray-200 hover:bg-gray-50"
+                                        className={`border-b border-gray-200 hover:bg-gray-50 ${items.stock <= 0 ? 'opacity-50' : ''}`}
                                     >
                                         <td className="px-4 py-2">{index + 1}</td>
                                         <td className="px-4 py-2">{items.name}</td>
                                         <td className="px-4 py-2">{items.categoryId.categoryName}</td>
                                         <td className="px-4 py-2">{items.description}</td>
-                                        <td className="px-4 py-2">{items.price}</td>
-                                        <td className="px-4 py-2">{items.stock}</td>
+                                        <td className="px-4 py-2">₹{items.price}</td>
+                                        <td className="px-4 py-2">
+                                            <span className={`${items.stock <= 5 && items.stock > 0 ? 'text-orange-600' : items.stock <= 0 ? 'text-red-600' : 'text-green-600'}`}>
+                                                {items.stock <= 0 ? 'Out of Stock' : items.stock}
+                                            </span>
+                                        </td>
                                         <td className="px-4 py-2 flex gap-2">
                                             <button
                                                 onClick={() => handleOrder(items)}
-                                                className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-lg cursor-pointer"
+                                                disabled={items.stock <= 0}
+                                                className={`px-3 py-1 rounded-lg cursor-pointer text-white ${
+                                                    items.stock <= 0 
+                                                        ? 'bg-gray-400 cursor-not-allowed' 
+                                                        : 'bg-green-500 hover:bg-green-600'
+                                                }`}
                                             >
-                                                Order
+                                                {items.stock <= 0 ? 'Unavailable' : 'Add to Cart'}
                                             </button>
                                         </td>
                                     </tr>
@@ -193,138 +235,91 @@ const CustomerItems = () => {
                 )}
             </div>
 
+            {openModal && (
+                <div className="fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50">
+                    <div className="bg-white p-6 rounded-lg shadow-xl w-[90%] max-w-md">
+                        <div className="flex justify-between items-center mb-4">
+                            <h2 className="text-xl font-semibold text-green-600">🛒 Add to Cart</h2>
+                            <button
+                                className="text-gray-500 hover:text-gray-700 text-xl"
+                                onClick={() => { setOpenModal(false); resetForm(); }}
+                            >
+                                ×
+                            </button>
+                        </div>
 
-            {
-                openModal && (
-                    <div
-                        className="absolute top-0 left-0 w-full h-full bg-transparent backdrop-blur-lg flex items-center justify-center"
-                        onClick={() => {
-                            if (window.confirm("Changes will be lost. Are you sure?")) {
-                                setOpenModal(false);
-                                setFormData({
-                                    name: "",
-                                    description: "",
-                                    price: "",
-                                    stock: "",
-                                    categoryId: "",
-                                });
-                                setEditItem(null); 
-                            }
-                        }}
-                    >
-                        <div
-                            className="bg-white p-6 rounded-md shadow-lg w-[35%]"
-                            onClick={(e) => e.stopPropagation()}
-                        >
-                            <div className="flex justify-between items-center mb-4 font-semibold">
-                                {
-                                    editItem ? (
-                                        <h2 className="text-xl">
-                                            Edit Items
-                                        </h2>
-                                    ) : (
-                                        <h2 className="text-xl">
-                                            Add Items
-                                        </h2>
-                                    )
-                                }
-                                <button
-                                    className="text-gray-500 cursor-pointer hover:text-gray-700 font-bold"
-                                    onClick={() => {
-                                        setOpenModal(false);
-                                    }}
-                                >
-                                    X
-                                </button>
+                        <form onSubmit={(e) => { e.preventDefault(); handleAddToCart(); }}>
+                            <div className="mb-4">
+                                <label className="block text-sm font-medium mb-2">Item Name</label>
+                                <input
+                                    type="text"
+                                    value={formData.name}
+                                    disabled
+                                    className="w-full p-2 border rounded-md bg-gray-50"
+                                />
                             </div>
 
-                            <form
-                                onSubmit={(e) => {
-                                    e.preventDefault();
-                                }}
-                            >
-                                <input
-                                    type="text"
-                                    name="name"
-                                    value={formData.name}
-                                    onChange={handleChange}
-                                    placeholder="Product Name"
-                                    className="w-full p-2 font-semibold mb-4 border border-gray-400 rounded-md"
-                                />
-                                <input
-                                    type="text"
-                                    name="description"
-                                    value={formData.description}
-                                    onChange={handleChange}
-                                    placeholder="Description"
-                                    className="w-full p-2 font-semibold mb-4 border border-gray-400 rounded-md"
-                                />
-                                <input
-                                    type="number"
-                                    name="price"
-                                    value={formData.price}
-                                    onChange={handleChange}
-                                    placeholder="Enter Price"
-                                    className="w-full p-2 font-semibold mb-4 border border-gray-400 rounded-md"
-                                />
-                                <input
-                                    type="number"
-                                    name="stock"
-                                    value={formData.stock}
-                                    min={0}
-                                    onChange={handleChange}
-                                    placeholder="Enter Stock"
-                                    className="w-full p-2 font-semibold mb-4 border border-gray-400 rounded-md"
-                                />
-
-                                <select
-                                    name="categoryId"
-                                    value={formData.categoryId}
-                                    onChange={handleChange}
-                                    className="w-full p-2 font-semibold mb-4 border border-gray-400 rounded-md"
-                                >
-                                    <option value="" className="font-semibold">Select Category</option>
-                                    {categories.map((category) => (
-                                        <option
-                                            key={category._id}
-                                            value={category._id}
-                                            className="font-semibold"
-                                        >
-                                            {category.categoryName}
-                                        </option>
-                                    ))}
-                                </select>
-
-                                <div className="flex justify-between items-center mt-4">
-                                    <button
-                                        type="submit"
-                                        className="w-[40%] font-semibold bg-blue-600 text-white p-2 rounded-md hover:bg-blue-700 cursor-pointer px-5"
-                                        onClick={handleSubmit}
-                                    >
-                                        {editItem ? "Update Item" : "Add Item"}
-                                    </button>
-                                    <button
-                                        type="button"
-                                        className="w-[40%] font-semibold bg-red-600 text-white p-2 rounded-md hover:bg-red-700 cursor-pointer px-5"
-                                        onClick={() => {
-                                            setOpenModal(false)
-                                            setFormData({
-                                                name: "",
-                                                description: "",
-                                                price: "",
-                                                stock: "",
-                                                categoryId: "",
-                                            })
-                                        }}
-                                    >
-                                        Cancel Products
-                                    </button>
+                            <div className="grid grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label className="block text-sm font-medium mb-2">Unit Price</label>
+                                    <input
+                                        type="text"
+                                        value={`₹${formData.price}`}
+                                        disabled
+                                        className="w-full p-2 border rounded-md bg-gray-50"
+                                    />
                                 </div>
-                            </form>
-                        </div>
+                                <div>
+                                    <label className="block text-sm font-medium mb-2">Available</label>
+                                    <input
+                                        type="text"
+                                        value={formData.stock}
+                                        disabled
+                                        className="w-full p-2 border rounded-md bg-gray-50"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="mb-4">
+                                <label className="block text-sm font-medium mb-2">
+                                    Quantity <span className="text-red-500">*</span>
+                                </label>
+                                <input
+                                    type="number"
+                                    value={formData.quantity}
+                                    onChange={handleQuantityChange}
+                                    min="1"
+                                    max={formData.stock}
+                                    className="w-full p-2 border-2 border-blue-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                                />
+                            </div>
+
+                            <div className="mb-6 p-3 bg-blue-50 rounded-md">
+                                <div className="flex justify-between items-center">
+                                    <span className="font-semibold">Total:</span>
+                                    <span className="text-2xl font-bold text-blue-600">₹{getTotalPrice()}</span>
+                                </div>
+                            </div>
+
+                            <div className="flex gap-3">
+                                <button
+                                    type="submit"
+                                    className="flex-1 bg-green-600 text-white p-3 rounded-md hover:bg-green-700"
+                                >
+                                    🛒 Add to Cart - ₹{getTotalPrice()}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => { setOpenModal(false); resetForm(); }}
+                                    className="px-6 bg-gray-500 text-white p-3 rounded-md hover:bg-gray-600"
+                                >
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
                     </div>
-                )
-            }
+                </div>
+            )}
 
         </div>
     );
