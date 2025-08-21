@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
+import { useAuth } from "../context/authContext.jsx";
 
 const Signup = () => {
     const [formData, setFormData] = useState({
@@ -9,8 +10,11 @@ const Signup = () => {
         password: "",
         address: "",
     });
-    const navigate = useNavigate();
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
 
+    const navigate = useNavigate();
+    const { signup } = useAuth(); // 🟢 ab signup function use karenge
 
     const handleChange = (e) => {
         setFormData({
@@ -21,30 +25,32 @@ const Signup = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Signup Data:", formData);
+        setLoading(true);
+        setError(null);
 
         try {
             const response = await axios.post(
                 "http://localhost:3000/api/users/register",
                 formData,
-                {
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                }
+                { headers: { "Content-Type": "application/json" } }
             );
 
-            console.log("Response:", response.data.message);
-
             if (response.data.success) {
-                alert("Sign up successfully!");
-                navigate("/customer-dashboard");
+                signup(response.data.user, response.data.token);
+
+                if (response.data.user.role === "admin") {
+                    navigate("/admin-dashboard");
+                } else {
+                    navigate("/customer-dashboard");
+                }
             } else {
-                alert(response.data.message);
+                setError(response.data.message || "Signup failed");
             }
-        } catch (error) {
-            console.error("Error signing up:", error);
-            alert(error.response?.data?.message || "Failed to sign up");
+        } catch (err) {
+            console.error("Error signing up:", err);
+            setError(err.response?.data?.message || "Failed to sign up");
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -99,11 +105,14 @@ const Signup = () => {
                         className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring focus:ring-black"
                     />
 
+                    {error && <p className="text-red-500 text-sm">{error}</p>}
+
                     <button
                         type="submit"
-                        className="w-full py-2 mt-2 text-white bg-black rounded-md hover:bg-gray-900"
+                        className="w-full py-2 mt-2 text-white bg-black rounded-md hover:bg-gray-900 transition"
+                        disabled={loading}
                     >
-                        Sign Up
+                        {loading ? "Signing up..." : "Sign Up"}
                     </button>
                 </form>
 

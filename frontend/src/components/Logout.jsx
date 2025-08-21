@@ -1,6 +1,6 @@
 import React from 'react'
 import { useNavigate } from 'react-router'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../context/authContext.jsx'
 
 const Logout = () => {
     const navigate = useNavigate()

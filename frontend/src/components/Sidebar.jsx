@@ -10,8 +10,9 @@ import {
 } from 'react-icons/ri';
 import { NavLink } from 'react-router';
 
-const Sidebar = () => {
-    const menuItems = [
+const Sidebar = ( { role = 'admin' } ) => {
+
+    const adminItems = [
         { name: 'Dashboard', path: '/admin-dashboard', icon: <RiDashboardLine /> },
         { name: 'Food Categories', path: '/admin-dashboard/food-categories', icon: <RiRestaurantLine /> },
         { name: 'Menu Items', path: '/admin-dashboard/menu-items', icon: <RiBowlLine /> },
@@ -21,6 +22,15 @@ const Sidebar = () => {
         { name: 'Profile', path: '/admin-dashboard/profile', icon: <RiUserSettingsLine /> },
         { name: 'Logout', path: '/admin-dashboard/logout', icon: <RiLogoutBoxLine /> },
     ];
+
+    const customerItems = [
+        { name: 'Food Items', path: '/customer-dashboard/food-items', icon: <RiRestaurantLine /> },
+        { name: 'Orders', path: '/customer-dashboard/customer-orders', icon: <RiShoppingCartLine /> },
+        { name: 'Profile', path: '/customer-dashboard/profile', icon: <RiUserSettingsLine /> },
+        { name: 'Logout', path: '/customer-dashboard/logout', icon: <RiLogoutBoxLine /> },
+    ];
+
+    const menuItems = role === 'admin' ? adminItems : customerItems;
 
     return (
         <div className="w-64 h-screen bg-white shadow-lg border-r border-gray-200">
@@ -58,7 +68,7 @@ const Sidebar = () => {
                 </div>
             </div>
         </div>
-    );
+    )
 };
 
 export default Sidebar;

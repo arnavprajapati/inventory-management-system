@@ -1,9 +1,10 @@
 import Users from '../models/User.js';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 
 const getUsers = async (req, res) => {
     try {
-        const users = await Users.find()
+        const users = await Users.find().select('name email role address');
         return res.status(200).json({
             success: true,
             message: 'Items fetched successfully',
@@ -21,13 +22,14 @@ const getUsers = async (req, res) => {
 const addUser = async (req, res) => {
     try {
         const { name, email, password, address } = req.body;
+
         const existingUser = await Users.findOne({ email: email.trim() });
         if (existingUser) {
             return res.status(200).json({
                 success: false,
                 message: 'User already exists'
             });
-        }   
+        }
 
         const hashedPassword = await bcrypt.hash(password, 10);
         if (!hashedPassword) {
@@ -42,14 +44,27 @@ const addUser = async (req, res) => {
             email,
             password: hashedPassword,
             address,
-            role: 'customer' 
+            role: 'customer'  // default role
         });
 
         await newUser.save();
 
+        const token = jwt.sign(
+            { id: newUser._id },
+            process.env.JWT_SECRET,
+            { expiresIn: '2d' }
+        );
+
         return res.status(201).json({
             success: true,
-            message: 'User added successfully'
+            message: 'User added successfully',
+            token,
+            user: {
+                id: newUser._id,
+                name: newUser.name,
+                email: newUser.email,
+                role: newUser.role
+            }
         });
 
     } catch (error) {

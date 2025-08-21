@@ -10,6 +10,7 @@ import Logout from './components/Logout.jsx'
 import MenuItems from './components/Items.jsx'
 import Signup from './pages/SignUp.jsx'
 import Users from './components/Users.jsx'
+import CustomerItems from './components/CutomerItems.jsx'
 
 function App() {
   return (
@@ -36,9 +37,24 @@ function App() {
           <Route path="logout" element={<Logout />} />
         </Route>
 
-        <Route path="/customer-dashboard" element={"customer dashboard"} />
+        <Route
+          path="/customer-dashboard"
+          element={
+            <ProtectedRoutes requireRole={['customer']}>
+              <Dashboard />
+            </ProtectedRoutes>
+          }
+        >
+          <Route index element={<h1>Customer Dashboard</h1>} />
+          <Route path="food-items" element={<CustomerItems />} />
+          <Route path="customer-orders" element={<h1>Customer Orders</h1>} />
+          <Route path="profile" element={<h1>Profile</h1>} />
+          <Route path="logout" element={<Logout />} />
+        </Route>
       </Routes>
+
     </Router>
+    
   )
 }
 
