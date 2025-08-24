@@ -11,6 +11,8 @@ import MenuItems from './components/Items.jsx'
 import Signup from './pages/SignUp.jsx'
 import Users from './components/Users.jsx'
 import CustomerItems from './components/CutomerItems.jsx'
+import Cart from './components/CustomerOrder.jsx'
+import AdminOrders from './components/AdminOrders.jsx'
 
 function App() {
   return (
@@ -31,7 +33,7 @@ function App() {
           <Route path="food-categories" element={<Categories />} />
           <Route path="menu-items" element={<MenuItems />} />
           <Route path="ingredient-suppliers" element={<Supplier />} />
-          <Route path="customer-orders" element={<h1>Customer Orders</h1>} />
+          <Route path="customer-orders" element={<AdminOrders />} />
           <Route path="users" element={<Users />} />
           <Route path="profile" element={<h1>Profile</h1>} />
           <Route path="logout" element={<Logout />} />
@@ -47,7 +49,7 @@ function App() {
         >
           <Route index element={<h1>Customer Dashboard</h1>} />
           <Route path="food-items" element={<CustomerItems />} />
-          <Route path="customer-orders" element={<h1>Customer Orders</h1>} />
+          <Route path="customer-orders" element={<Cart />} />
           <Route path="profile" element={<h1>Profile</h1>} />
           <Route path="logout" element={<Logout />} />
         </Route>
