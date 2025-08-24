@@ -35,7 +35,12 @@ const Login = () => {
                 setError(response.data.message || 'Login failed');
             }
         } catch (err) {
-            setError(err.response?.data?.message || 'Login failed');
+            const data = err.response?.data;
+            if (data?.errors) {
+                setError(data.errors.map(e => `${e.field}: ${e.message}`).join(', '));
+            } else {
+                setError(data?.message || 'Login failed');
+            }
         } finally {
             setLoading(false);
         }

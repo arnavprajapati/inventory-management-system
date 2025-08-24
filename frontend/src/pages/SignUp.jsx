@@ -14,7 +14,7 @@ const Signup = () => {
     const [error, setError] = useState(null);
 
     const navigate = useNavigate();
-    const { signup } = useAuth(); 
+    const { signup } = useAuth();
 
     const handleChange = (e) => {
         setFormData({
@@ -47,8 +47,12 @@ const Signup = () => {
                 setError(response.data.message || "Signup failed");
             }
         } catch (err) {
-            console.error("Error signing up:", err);
-            setError(err.response?.data?.message || "Failed to sign up");
+            const data = err.response?.data;
+            if (data?.errors) {
+                setError(data.errors.map(e => `${e.field}: ${e.message}`).join(', '));
+            } else {
+                setError(data?.message || 'Sign Up failed');
+            }
         } finally {
             setLoading(false);
         }
