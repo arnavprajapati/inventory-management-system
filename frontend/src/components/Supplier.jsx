@@ -5,6 +5,7 @@ const Supplier = () => {
     const [addEditModal, setAddEditModal] = useState(null);
     const [formData, setFormData] = useState({
         name: "",
+        itemSupplied: "",
         email: "",
         phone: "",
         address: "",
@@ -34,7 +35,7 @@ const Supplier = () => {
                 if (response.data.success) {
                     alert("Supplier updated successfully!");
                     setEditSupplier(null);
-                    setFormData({ name: "", email: "", phone: "", address: "" });
+                    setFormData({ name: "", email: "", phone: "", address: "", itemSupplied: "" });
                     setAddEditModal(false);
                     fetchSuppliers();
                 } else {
@@ -57,7 +58,7 @@ const Supplier = () => {
                 if (response.data.success) {
                     alert("Supplier added successfully!");
                     setAddEditModal(false);
-                    setFormData({ name: "", email: "", phone: "", address: "" });
+                    setFormData({ name: "", email: "", phone: "", address: "", itemSupplied: "" });
                     fetchSuppliers();
                 } else {
                     alert(response.data.message);
@@ -95,6 +96,7 @@ const Supplier = () => {
         setEditSupplier(supplier._id);
         setFormData({
             name: supplier.name,
+            itemSupplied: supplier.itemSupplied,
             email: supplier.email,
             phone: supplier.phone,
             address: supplier.address,
@@ -174,6 +176,7 @@ const Supplier = () => {
                             <tr>
                                 <th className="px-4 py-2">S.No.</th>
                                 <th className="px-4 py-2">Name</th>
+                                <th className="px-4 py-2">Item Supplied</th>
                                 <th className="px-4 py-2">Email</th>
                                 <th className="px-4 py-2">Phone</th>
                                 <th className="px-4 py-2">Address</th>
@@ -198,6 +201,7 @@ const Supplier = () => {
                                     >
                                         <td className="px-4 py-2">{index + 1}</td>
                                         <td className="px-4 py-2">{supplier.name}</td>
+                                        <td className="px-4 py-2">{supplier.itemSupplied}</td>
                                         <td className="px-4 py-2">{supplier.email}</td>
                                         <td className="px-4 py-2">{supplier.phone}</td>
                                         <td className="px-4 py-2">{supplier.address}</td>
@@ -227,6 +231,7 @@ const Supplier = () => {
                 <div
                     className="absolute top-0 left-0 w-full h-full bg-transparent backdrop-blur-lg flex items-center justify-center"
                     onClick={() => {
+                        alert("Changes will be lost. Are you sure?");
                         setAddEditModal(false);
                         setEditSupplier(null);
                     }}
@@ -262,6 +267,14 @@ const Supplier = () => {
                                 value={formData.name}
                                 onChange={handleChange}
                                 placeholder="Supplier Name"
+                                className="w-full p-2 font-semibold mb-4 border border-gray-400 rounded-md"
+                            />
+                            <input
+                                type="text"
+                                name="itemSupplied"
+                                value={formData.itemSupplied}
+                                onChange={handleChange}
+                                placeholder="Item Supplied"
                                 className="w-full p-2 font-semibold mb-4 border border-gray-400 rounded-md"
                             />
                             <input

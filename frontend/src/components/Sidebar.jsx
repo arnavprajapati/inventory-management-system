@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
     RiDashboardLine,
     RiRestaurantLine,
@@ -32,6 +33,8 @@ const Sidebar = ( { role = 'admin' } ) => {
 
     const menuItems = role === 'admin' ? adminItems : customerItems;
 
+    const user = JSON.parse(localStorage.getItem("pos-user"));
+
     return (
         <div className="w-64 h-screen bg-white shadow-lg border-r border-gray-200">
             <div className="p-6 border-b border-gray-200">
@@ -62,8 +65,8 @@ const Sidebar = ( { role = 'admin' } ) => {
                         className="w-10 h-10 rounded-full mr-3"
                     />
                     <div>
-                        <p className="text-sm font-semibold text-gray-900">John Doe</p>
-                        <p className="text-xs font-semibold text-gray-500">johndoe@gmail.com</p>
+                        <p className="text-sm font-semibold text-gray-900">{user?.name}</p>
+                        <p className="text-xs font-semibold text-gray-500">{user?.email}</p>
                     </div>
                 </div>
             </div>

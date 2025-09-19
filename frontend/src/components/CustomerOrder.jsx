@@ -41,7 +41,7 @@ const Cart = () => {
                 <p className="text-gray-500 text-lg">Your cart is empty</p>
             ) : (
                 <div className="bg-white p-4 rounded-lg shadow-md border border-gray-200">
-                    <table className="w-full text-left">
+                    <table className="w-full text-left font-semibold">
                         <thead className="bg-gray-100">
                             <tr>
                                 <th className="px-4 py-2">S.No.</th>
@@ -53,7 +53,7 @@ const Cart = () => {
                         </thead>
                         <tbody>
                             {cart.items.map((item, index) => (
-                                <tr key={item.itemId} className="border-b border-gray-200 hover:bg-gray-50">
+                                <tr key={item.itemId} className="border-b border-gray-200 hover:bg-gray-50 font-semibold">
                                     <td className="px-4 py-2">{index + 1}</td>
                                     <td className="px-4 py-2">{item.name}</td>
                                     <td className="px-4 py-2">{item.quantity}</td>

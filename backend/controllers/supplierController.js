@@ -2,7 +2,7 @@ import Supplier from '../models/Supplier.js';
 
 const addSupplier = async (req, res) => {
     try {
-        const { name, email, phone, address } = req.body;
+        const { name, itemSupplied, email, phone, address } = req.body;
         const existingSupplier = await Supplier.findOne({ name });
         if (existingSupplier) {
             return res.status(200).json({
@@ -13,6 +13,7 @@ const addSupplier = async (req, res) => {
 
         const newSupplier = new Supplier({
             name,
+            itemSupplied,
             email,
             phone,
             address
@@ -54,7 +55,7 @@ const getSuppliers = async (req, res) => {
 const updateSupplier = async (req, res) => {
     try {
         const { id } = req.params;
-        const { name, email, phone, address } = req.body;
+        const { name, email, phone, address, itemSupplied } = req.body;
 
         const supplier = await Supplier.findById(id);
         if (!supplier) {
@@ -65,6 +66,7 @@ const updateSupplier = async (req, res) => {
         }
 
         supplier.name = name;
+        supplier.itemSupplied = itemSupplied;
         supplier.email = email;
         supplier.phone = phone;
         supplier.address = address;

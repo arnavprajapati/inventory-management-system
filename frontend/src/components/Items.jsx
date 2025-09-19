@@ -66,7 +66,7 @@ const MenuItems = () => {
                     }
                 );
                 if (response.data.success) {
-                    alert("Supplier updated successfully!");
+                    alert("Items updated successfully!");
                     setEditItem(null);
                     setFormData({
                         name: "",
@@ -254,7 +254,7 @@ const MenuItems = () => {
                                     categoryId: "",
                                     supplierId: ""
                                 });
-                                setEditItem(null); 
+                                setEditItem(null);
                             }
                         }}
                     >
@@ -278,6 +278,13 @@ const MenuItems = () => {
                                     className="text-gray-500 cursor-pointer hover:text-gray-700 font-bold"
                                     onClick={() => {
                                         setOpenModal(false);
+                                        setFormData({
+                                            name: "",
+                                            itemSupplied: "",
+                                            email: "",
+                                            phone: "",
+                                            address: "",
+                                        });
                                     }}
                                 >
                                     X
