@@ -7,7 +7,7 @@ import supplierRoutes from './routes/supplier.js';
 import itemRoutes from './routes/items.js';
 import userRoutes from './routes/users.js';
 import orderRoutes from './routes/order.js';
-import adminOrders from './routes/AdminOrder.js';
+import adminOrder from './routes/adminOrder.js';
 
 const app = express()
 const allowedOrigins = [
@@ -35,7 +35,7 @@ app.use('/api/supplier', supplierRoutes);
 app.use('/api/items', itemRoutes);
 app.use('/api/users', userRoutes);
 app.use("/api/order", orderRoutes);
-app.use("/api/admin", adminOrders)
+app.use("/api/admin", adminOrder)
 
 app.listen(process.env.PORT, () => {
     connectDB()
