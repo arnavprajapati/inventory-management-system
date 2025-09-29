@@ -14,8 +14,9 @@ import CustomerItems from './components/CutomerItems.jsx'
 import Cart from './components/CustomerOrder.jsx'
 import AdminOrders from './components/AdminOrders.jsx'
 
+export const serverURL = import.meta.env.VITE_SERVER_URL
+
 function App() {
-  const serverUrl = import.meta.env.VITE_SERVER_URL
   return (
     <Router>
       <Routes>
