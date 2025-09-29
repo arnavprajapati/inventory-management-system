@@ -1,5 +1,5 @@
 import { use, useEffect, useState } from "react";
-import { useAuth } from "../context/authContext.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
 import { useNavigate } from "react-router";
 
 const Root = () => {
@@ -7,13 +7,13 @@ const Root = () => {
     const navigate = useNavigate();
 
     useEffect(() => {
-        if(user){
-            if(user.role === 'admin') {
+        if (user) {
+            if (user.role === 'admin') {
                 navigate('/admin-dashboard');
-            }else if(user.role === 'customer') {
+            } else if (user.role === 'customer') {
                 navigate('/employee/dashboard');
             }
-        }else{
+        } else {
             navigate('/login');
         }
     }, [user, navigate]);
