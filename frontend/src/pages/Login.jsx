@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext.jsx';
 import { FaUser, FaLock } from 'react-icons/fa';
-import serverURL from '../App.jsx'
+import { serverURL } from '../App.jsx'
 
 const Login = () => {
     const [email, setEmail] = useState('');

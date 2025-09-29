@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import serverURL from '../App.jsx'
+import { serverURL } from '../App.jsx'
 
 const Cart = () => {
     const [cart, setCart] = useState(null);
