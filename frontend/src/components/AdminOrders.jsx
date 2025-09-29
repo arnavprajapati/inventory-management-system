@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import serverURL from '../App.jsx'
 
 const AdminOrders = () => {
     const [openModal, setOpenModal] = useState(false);
@@ -13,7 +14,7 @@ const AdminOrders = () => {
 
     const fetchOrders = async () => {
         try {
-            const response = await axios.get("http://localhost:3000/api/admin/orders", {
+            const response = await axios.get(`${serverURL}/api/admin/orders`, {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
                 },
@@ -44,7 +45,7 @@ const AdminOrders = () => {
         if (editOrder) {
             try {
                 const response = await axios.put(
-                    `http://localhost:3000/api/admin/orders/${editOrder._id}`,
+                    `${serverURL}/api/admin/orders/${editOrder._id}`,
                     formData,
                     {
                         headers: {
@@ -67,7 +68,7 @@ const AdminOrders = () => {
         } else {
             try {
                 const response = await axios.post(
-                    "http://localhost:3000/api/admin/orders/add",
+                    `${serverURL}/api/admin/orders/add`,
                     formData,
                     {
                         headers: {
@@ -93,7 +94,7 @@ const AdminOrders = () => {
         if (window.confirm("Are you sure you want to delete this order?")) {
             try {
                 const response = await axios.delete(
-                    `http://localhost:3000/api/admin/orders/${id}`,
+                    `${serverURL}/api/admin/orders/${id}`,
                     {
                         headers: {
                             Authorization: `Bearer ${localStorage.getItem("pos-token")}`,

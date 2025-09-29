@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import serverURL from '../App.jsx'
 
 const CustomerItems = () => {
 
@@ -23,7 +24,7 @@ const CustomerItems = () => {
 
     const fetchItems = async () => {
         try {
-            const response = await axios.get("http://localhost:3000/api/items", {
+            const response = await axios.get(`${serverURL}/api/items`, {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
                 },
@@ -80,7 +81,7 @@ const CustomerItems = () => {
     const handleAddToCart = async (itemData) => {
         try {
             const response = await axios.post(
-                "http://localhost:3000/api/order/add",
+                `${serverURL}/api/order/add`,
                 {
                     itemId: selectedItem._id,
                     name: selectedItem.name,

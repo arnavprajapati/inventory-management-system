@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import serverURL from '../App.jsx'
 
 const MenuItems = () => {
 
@@ -23,7 +24,7 @@ const MenuItems = () => {
 
     const fetchItems = async () => {
         try {
-            const response = await axios.get("http://localhost:3000/api/items", {
+            const response = await axios.get(`${serverURL}/api/items`, {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
                 },
@@ -57,7 +58,7 @@ const MenuItems = () => {
         if (editItem) {
             try {
                 const response = await axios.put(
-                    `http://localhost:3000/api/items/${editItem._id}`,
+                    `${serverURL}/api/items/${editItem._id}`,
                     formData,
                     {
                         headers: {
@@ -88,7 +89,7 @@ const MenuItems = () => {
             try {
                 const config = {
                     method: "post",
-                    url: "http://localhost:3000/api/items/add",
+                    url: `${serverURL}/api/items/add`,
                     headers: {
                         "Content-Type": "application/json",
                         Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
@@ -123,7 +124,7 @@ const MenuItems = () => {
         if (window.confirm("Are you sure you want to delete this foodItems?")) {
             try {
                 const response = await axios.delete(
-                    `http://localhost:3000/api/items/${id}`,
+                    `${serverURL}/api/items/${id}`,
                     {
                         headers: {
                             Authorization: `Bearer ${localStorage.getItem("pos-token")}`,

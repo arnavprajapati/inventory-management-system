@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../context/authContext.jsx";
+import serverURL from '../App.jsx'
 
 const Signup = () => {
     const [formData, setFormData] = useState({
@@ -30,7 +31,7 @@ const Signup = () => {
 
         try {
             const response = await axios.post(
-                "http://localhost:3000/api/users/register",
+                `${serverURL}/api/users/register`,
                 formData,
                 { headers: { "Content-Type": "application/json" } }
             );

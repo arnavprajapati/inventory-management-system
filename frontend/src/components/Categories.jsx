@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import serverURL from '../App.jsx'
 
 const Categories = () => {
     const [categoryName, setCategoryName] = useState('');
@@ -14,7 +15,7 @@ const Categories = () => {
         e.preventDefault();
         if (editCategory) {
             try {
-                const response = await axios.put(`http://localhost:3000/api/category/${editCategory}`, {
+                const response = await axios.put(`${serverURL}/api/category/${editCategory}`, {
                     categoryName,
                     categoryDescription
                 }, {
@@ -35,7 +36,7 @@ const Categories = () => {
             }
         } else {
             try {
-                const response = await axios.post('http://localhost:3000/api/category/add', {
+                const response = await axios.post(`${serverURL}/api/category/add`, {
                     categoryName,
                     categoryDescription
                 }, {
@@ -59,7 +60,7 @@ const Categories = () => {
     const handleDelete = async (id) => {
         if (window.confirm('Are you sure you want to delete this category?')) {
             try {
-                const response = await axios.delete(`http://localhost:3000/api/category/${id}`, {
+                const response = await axios.delete(`${serverURL}/api/category/${id}`, {
                     headers: { Authorization: `Bearer ${localStorage.getItem("pos-token")}` }
                 });
 
@@ -78,7 +79,7 @@ const Categories = () => {
     const fetchCategories = async () => {
         setIsLoading(true);
         try {
-            const response = await axios.get('http://localhost:3000/api/category', {
+            const response = await axios.get(`${serverURL}/api/category`, {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
                 }

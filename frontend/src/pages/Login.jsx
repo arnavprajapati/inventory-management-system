@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router';
 import axios from 'axios';
 import { useAuth } from '../context/authContext.jsx';
 import { FaUser, FaLock } from 'react-icons/fa';
+import serverURL from '../App.jsx'
 
 const Login = () => {
     const [email, setEmail] = useState('');
@@ -19,7 +20,7 @@ const Login = () => {
         setError(null);
 
         try {
-            const response = await axios.post("http://localhost:3000/api/auth/login", {
+            const response = await axios.post(`${serverURL}/api/auth/login`, {
                 email,
                 password
             });

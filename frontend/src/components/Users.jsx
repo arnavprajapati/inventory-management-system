@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import serverURL from '../App.jsx'
 
 const Users = () => {
     const [users, setUsers] = useState([]);
@@ -12,7 +13,7 @@ const Users = () => {
     const fetchUsers = async () => {
         setIsLoading(true);
         try {
-            const response = await axios.get('http://localhost:3000/api/users', {
+            const response = await axios.get(`${serverURL}/api/users`, {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
                 },
@@ -35,7 +36,7 @@ const Users = () => {
         if (window.confirm("Are you sure you want to delete this user?")) {
             try {
                 const response = await axios.delete(
-                    `http://localhost:3000/api/users/${id}`,
+                    `${serverURL}/api/users/${id}`,
                     {
                         headers: {
                             Authorization: `Bearer ${localStorage.getItem("pos-token")}`,
@@ -75,7 +76,7 @@ const Users = () => {
     const handleSubmit = async () => {
         try {
             const response = await axios.put(
-                `http://localhost:3000/api/users/${editRole._id}`,
+                `${serverURL}/api/users/${editRole._id}`,
                 editRole,
                 {
                     headers: {

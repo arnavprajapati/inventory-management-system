@@ -10,7 +10,24 @@ import orderRoutes from './routes/order.js';
 import adminOrders from './routes/AdminOrder.js';
 
 const app = express()
-app.use(cors())
+const allowedOrigins = [
+    process.env.CLIENT_URL,
+    'http://localhost:5173',
+];
+
+app.use(cors({
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    },
+    credentials: true,
+    methods: ['POST', 'GET', 'PUT', 'DELETE', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+
 app.use(express.json())
 app.use('/api/auth', authRoutes)
 app.use('/api/category', categoryRoutes)
